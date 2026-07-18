@@ -3,7 +3,7 @@
 **Author:** Marwan Alsaifi
 **Category:** Windows / Web (Umbraco CMS) — Full box (user + root)
 **Target:** `10.112.128.123`
-**Flags:** `THM{G!T_G00D}`, `THM{L0L_WH0_D15}`, `THM{AN0TH3R_M3TA}`, `THM{L0L_WH0_US3S_M3T4}` (recon, no auth needed), `THM{N00T_NO0T}` (user.txt), `THM{Y0U_4R3_1337}` (root.txt)
+**Flags:** `FLAG`, `FLAG`, `FLAG`, `FLAG` (recon, no auth needed), `FLAG` (user.txt), `FLAG` (root.txt)
 
 ---
 
@@ -43,7 +43,7 @@ Rendered content: a "we're hiring" post, byline **Jane Doe**, asking applicants 
 Viewing source on this same page turned up a flag in the site's search-bar placeholder — an element present in the header on every page of the site, not just this one:
 
 ```html
-<input type="text" name="term" placeholder="Search...    THM{G!T_G00D}" />
+<input type="text" name="term" placeholder="Search...    FLAG" />
 ```
 
 **`view-source:http://10.112.128.123/authors/jane-doe/`**
@@ -51,13 +51,13 @@ Viewing source on this same page turned up a flag in the site's search-bar place
 Jane's author bio page. Its "Website" field is a flag rather than an actual link:
 
 ```
-THM{L0L_WH0_D15}
+FLAG
 ```
 
 **`view-source:http://10.112.128.123/robots.txt`**
 
 ```
-UmbracoIsTheBest!
+PASSWORD
 
 # Use for all search robots
 User-agent: *
@@ -76,7 +76,7 @@ The first line isn't a directive or a comment — `robots.txt` has no bare-line 
 This post is a poem about "our beloved admin." Viewing source revealed a second hidden flag, in the page's `<meta property="og:description">` tag:
 
 ```
-THM{AN0TH3R_M3TA}
+FLAG
 ```
 
 **`view-source:http://10.112.128.123/archive/we-are-hiring/`** (source pass)
@@ -84,7 +84,7 @@ THM{AN0TH3R_M3TA}
 Same trick on the other post — another flag in its own `og:description` meta tag:
 
 ```
-THM{L0L_WH0_US3S_M3T4}
+FLAG
 ```
 
 ---
@@ -99,7 +99,7 @@ A Google search identified this as the traditional English nursery rhyme **"Solo
 
 ```
 Username: SG@anthem.com
-Password: UmbracoIsTheBest!   (from robots.txt)
+Password: PASSWORD   (from robots.txt)
 ```
 
 ---
@@ -110,7 +110,7 @@ Password: UmbracoIsTheBest!   (from robots.txt)
 http://10.112.128.123/umbraco#/umbraco
 ```
 
-Logged in with `SG@anthem.com` / `UmbracoIsTheBest!` — full admin access to the Umbraco backoffice as Solomon Grundy.
+Logged in with `SG@anthem.com` / `PASSWORD` — full admin access to the Umbraco backoffice as Solomon Grundy.
 
 ---
 
@@ -119,13 +119,13 @@ Logged in with `SG@anthem.com` / `UmbracoIsTheBest!` — full admin access to th
 Port 3389 had been open since the initial scan, and the Umbraco credentials were tried there directly on the assumption of password reuse:
 
 ```bash
-xfreerdp3 /v:10.112.128.123 /u:sg/p:'UmbracoIsTheBest!'
+xfreerdp3 /v:10.112.128.123 /u:sg/p:'PASSWORD'
 ```
 
 This worked — a full RDP session as `SG`, no exploitation of Umbraco needed at all. A text file on the desktop contained:
 
 ```
-THM{N00T_NO0T}
+FLAG
 ```
 
 ---
@@ -135,7 +135,7 @@ THM{N00T_NO0T}
 While enumerating the filesystem over the RDP session, I found a hidden backup folder containing `restore.txt`. It was not readable under the current permissions. Checking the file's owner showed `SG` was already listed as the owner, despite the ACL not granting `SG` read access — ownership always allows rewriting a file's own permissions regardless of the current ACL, so I granted myself read access and opened it:
 
 ```
-ChangeMeBaby1MoreTime
+PASSWORD
 ```
 
 ---
@@ -143,13 +143,13 @@ ChangeMeBaby1MoreTime
 ## 7. RDP as Administrator → root.txt
 
 ```bash
-xfreerdp3 /v:10.112.128.123 /u:administrator /p:'ChangeMeBaby1MoreTime'
+xfreerdp3 /v:10.112.128.123 /u:administrator /p:'PASSWORD'
 ```
 
 Full Administrator desktop session. Desktop text file contained the final flag:
 
 ```
-THM{Y0U_4R3_1337}
+FLAG
 ```
 
 ---
@@ -158,12 +158,12 @@ THM{Y0U_4R3_1337}
 
 | Flag | Where |
 |---|---|
-| `THM{G!T_G00D}` | Sitewide search-bar placeholder text (visible via View Source on any page) |
-| `THM{L0L_WH0_D15}` | `/authors/jane-doe/` — "Website" field |
-| `THM{AN0TH3R_M3TA}` | `/archive/a-cheers-to-our-it-department/` — `og:description` meta tag |
-| `THM{L0L_WH0_US3S_M3T4}` | `/archive/we-are-hiring/` — `og:description` meta tag |
-| `THM{N00T_NO0T}` | `user.txt`, SG's desktop (via RDP) |
-| `THM{Y0U_4R3_1337}` | `root.txt`, Administrator's desktop (via RDP) |
+| `FLAG` | Sitewide search-bar placeholder text (visible via View Source on any page) |
+| `FLAG` | `/authors/jane-doe/` — "Website" field |
+| `FLAG` | `/archive/a-cheers-to-our-it-department/` — `og:description` meta tag |
+| `FLAG` | `/archive/we-are-hiring/` — `og:description` meta tag |
+| `FLAG` | `user.txt`, SG's desktop (via RDP) |
+| `FLAG` | `root.txt`, Administrator's desktop (via RDP) |
 
 ---
 
@@ -176,13 +176,13 @@ nmap → only 80 (Umbraco blog) and 3389 (RDP) open
             2x og:description meta tags), no auth needed
        └─ "cheers to IT" post's poem = "Solomon Grundy" nursery rhyme
             └─ admin identity: SG@anthem.com (matches JD@anthem.com pattern)
-                 └─ password: first line of robots.txt, "UmbracoIsTheBest!"
+                 └─ password: first line of robots.txt, "PASSWORD"
                       └─ confirmed via Umbraco backoffice login
                            └─ same password reused for RDP (SG) → user.txt
                                 └─ hidden backup folder → restore.txt, no read access
                                      but SG owns the file → grant self read access
                                           └─ plaintext Administrator password:
-                                             "ChangeMeBaby1MoreTime"
+                                             "PASSWORD"
                                                └─ RDP as Administrator → root.txt
 ```
 
