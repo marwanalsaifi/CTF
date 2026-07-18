@@ -17,8 +17,7 @@ CTF/
 | Platform | Challenge | Category | Flag |
 |---|---|---|---|
 | [Cybertalents](Cybertalents) | [Mobile App](Cybertalents/Mobile%20App/writeup.md) | Mobile Security / Reverse Engineering | `FLAG{JS_AND_CORDOVA_FTW}` |
-| [TryHackMe](TryHackMe) | [Anthem](TryHackMe/Anthem/writeup.md) — technical (web RCE + PrintSpoofer) | Windows / Web (Umbraco CMS) — full box | `THM{REDACTED}` (live room) |
-| [TryHackMe](TryHackMe) | [Anthem](TryHackMe/Anthem/anthem-writeup.md) — narrative (OSINT + RDP) | Windows / Web (Umbraco CMS) — full box | `THM{REDACTED}` (live room) |
+| [TryHackMe](TryHackMe) | [Anthem](TryHackMe/Anthem/anthem-writeup.md) | Windows / Web (Umbraco CMS) — full box | `THM{REDACTED}` (live room) |
 
 ## Notes
 

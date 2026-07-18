@@ -1,9 +1,0 @@
-# Nmap 7.99 scan initiated Fri Jul 17 09:29:49 2026 as: /usr/lib/nmap/nmap --privileged -Pn -p- --min-rate=1000 -T4 --max-rtt-timeout 1000ms -oN nmap_allports.txt 10.10.XXX.XXX
-Nmap scan report for 10.10.XXX.XXX
-Host is up (0.13s latency).
-Not shown: 65533 filtered tcp ports (no-response)
-PORT     STATE SERVICE
-80/tcp   open  http
-3389/tcp open  ms-wbt-server
-
-# Nmap done at Fri Jul 17 09:31:38 2026 -- 1 IP address (1 host up) scanned in 108.71 seconds
